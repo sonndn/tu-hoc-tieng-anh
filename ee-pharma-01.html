@@ -54,6 +54,12 @@ header.top{order:0;background:var(--card);border-bottom:1px solid var(--line);pa
 .vbtn b{font-size:14px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
 .h-lbl{font-size:13px;color:var(--muted)}
 select{min-height:44px;font-size:16px;padding:0 8px;border:1px solid var(--line2);border-radius:4px;background:var(--card);color:var(--ink)}
+.rate-box{display:inline-flex;align-items:center;gap:8px}
+.hubbtn{font-weight:600;color:var(--accent-text)}
+.hubbtn svg{width:18px;height:18px}
+.rstep{padding:0;font-size:20px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.rstep:disabled{opacity:.45}
+#rate{font-variant-numeric:tabular-nums}
 .h-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .h-bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
 @media(max-width:599px){.h-lbl,.t-lbl{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
@@ -168,16 +174,6 @@ input[type=search]{width:100%;min-height:44px;padding:8px 12px;border:1px solid 
 .shadow-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .shadow-bar>i{display:block;height:100%;width:0;background:var(--sh)}
 .trapnote{margin-top:14px}
-/* thu giọng của người học (bản 5, 28/11/2026): một bản thu cho cả trang, mất khi tải lại */
-.rec-wrap{flex:1 1 112px;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
-.rec-wrap .btn{flex:1 1 auto;white-space:nowrap}
-.rec-wrap.has{flex-basis:100%}
-.btn.rec{background:var(--soft);border-color:var(--line2);color:var(--ink)}
-.btn.rec.recing{background:var(--badbg);border-color:var(--bad);color:var(--badtext);font-weight:600}
-.rec-msg{flex:1 1 100%;margin:0;color:var(--muted)}
-.rec-msg.bad{color:var(--badtext)}
-.rec-row{display:flex;margin:-6px 0 14px}
-@media(min-width:600px){.rec-wrap{flex:0 1 auto}.rec-wrap .btn{flex:0 0 auto}.rec-wrap.has{flex-basis:100%}}
 
 /* phản hồi, bẫy Vietlish */
 .fb{margin-top:10px;padding:12px 14px;border-radius:4px;font-size:15px;line-height:1.55}
@@ -291,7 +287,7 @@ th{background:var(--soft);color:var(--ink2);font-size:13px;font-weight:700}
 .mini-list{margin:12px 0 0;padding-left:1.4em}
 .mini-list li{margin:0 0 10px}
 .mini-list .a{color:var(--oktext);display:block}
-@media print{nav.units,nav.sub,.h-tools,.btn,.say,.ex-btns,.links,.rec-row,.rec-wrap{display:none!important}body{display:block}.card{break-inside:avoid}}
+@media print{nav.units,nav.sub,.h-tools,.btn,.say,.ex-btns,.links{display:none!important}body{display:block}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -300,8 +296,9 @@ th{background:var(--soft);color:var(--ink2);font-size:13px;font-weight:700}
     <div class="mark" aria-hidden="true">Aa</div>
     <div class="h-title"><h1 id="app-title"></h1><div class="h-sub" id="h-sub"></div></div>
     <div class="h-tools">
+      <a id="hub-btn" class="btn hubbtn hide" data-testid="hub-link" href="index.html" aria-label="Về trang tổng Góc tự học tiếng Anh" title="Về trang tổng Góc tự học tiếng Anh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg><span>Góc tự học</span></a>
       <label for="rate" class="h-lbl">Tốc độ đọc</label>
-      <select id="rate" aria-label="Tốc độ đọc"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option></select>
+      <span class="rate-box" role="group" aria-label="Tốc độ đọc"><button type="button" id="rate-down" class="btn rstep" data-testid="rate-down" aria-label="Đọc chậm hơn (bớt 0,05×)">−</button><select id="rate" data-testid="rate" aria-label="Tốc độ đọc"><option value="0.5">0.50×</option><option value="0.55">0.55×</option><option value="0.6">0.60×</option><option value="0.65">0.65×</option><option value="0.7">0.70×</option><option value="0.75">0.75×</option><option value="0.8">0.80×</option><option value="0.85">0.85×</option><option value="0.9">0.90×</option><option value="0.95">0.95×</option><option value="1" selected>1.00×</option><option value="1.05">1.05×</option><option value="1.1">1.10×</option><option value="1.15">1.15×</option><option value="1.2">1.20×</option><option value="1.25">1.25×</option><option value="1.3">1.30×</option><option value="1.35">1.35×</option><option value="1.4">1.40×</option><option value="1.45">1.45×</option><option value="1.5">1.50×</option><option value="1.55">1.55×</option><option value="1.6">1.60×</option><option value="1.65">1.65×</option><option value="1.7">1.70×</option><option value="1.75">1.75×</option><option value="1.8">1.80×</option><option value="1.85">1.85×</option><option value="1.9">1.90×</option><option value="1.95">1.95×</option><option value="2">2.00×</option></select><button type="button" id="rate-up" class="btn rstep" data-testid="rate-up" aria-label="Đọc nhanh hơn (thêm 0,05×)">+</button></span>
       <button type="button" id="voice-btn" class="btn vbtn" data-testid="voice-btn" aria-haspopup="dialog"><small id="voice-acc">Giọng đọc</small><b id="voice-name">Đang dò giọng…</b></button>
       <button type="button" id="theme" class="btn" aria-label="Đổi giao diện sáng/tối"></button>
     </div>
@@ -408,6 +405,9 @@ var store=(function(){
    của máy như bản 2. Bản ghi nằm trong các file <mã>.giong-<ACC>-<n>.js cạnh trang, chỉ tải khi cần. Trong hộp chọn
    giọng, giọng AI đứng đầu mỗi accent; người học vẫn chọn được giọng của máy. API thêm: Voice.ai(acc) → true nếu có
    bản ghi AI cho accent đó, Voice.aiStats() → {played, fallback, missing:[…]} để tự kiểm.
+   Bản 5 (26/11/2026, người dùng chốt): tốc độ đọc 0,50×–2,00× (nấc 0,05) do trang chọn và truyền vào speak();
+   API thêm Voice.setRate(r): đổi tốc độ của bản ghi AI đang phát ngay lúc đó (giữ cao độ) và tính lại hạn chờ;
+   giọng của máy không đổi được giữa câu nên áp từ câu sau.
    Khung HTML chèn file này tại chỗ đánh dấu bằng kh_common.inject_js. Cú pháp chạy được trên iOS Safari 14. */
 var Voice=(function(){
   var supported=('speechSynthesis' in window)&&!!window.speechSynthesis&&(typeof window.SpeechSynthesisUtterance!=='undefined');
@@ -425,7 +425,7 @@ var Voice=(function(){
   })();
   var FILE_RE=/^[a-z][a-z0-9-]{2,39}\.giong-(US|UK|IN)-[0-9]{1,3}\.js$/;
   var SILENT='data:audio/mpeg;base64,//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
-  var CLIPS={US:{},UK:{},IN:{}}, chunkP={}, aud=null, audDone=null, unlocked=false;
+  var CLIPS={US:{},UK:{},IN:{}}, chunkP={}, aud=null, audDone=null, audRetime=null, unlocked=false;
   var stats={played:0,fallback:0,missing:[]};
   function aiNorm(t){
     var s=String(t==null?'':t); try{ s=s.normalize('NFC'); }catch(x){}
@@ -468,9 +468,11 @@ var Voice=(function(){
       var a=audioEl(); if(!a){ reject(new Error('không có Audio')); return; }
       stopAudio();
       var done=false, tm=null;
-      function fin(){ if(done) return; done=true; if(tm) clearTimeout(tm); a.onended=a.onerror=a.onloadedmetadata=null; if(audDone===fin) audDone=null; resolve(); }
-      function bad(e){ if(done) return; done=true; if(tm) clearTimeout(tm); a.onended=a.onerror=a.onloadedmetadata=null; if(audDone===fin) audDone=null; reject(e||new Error('không phát được')); }
-      audDone=fin;
+      function fin(){ if(done) return; done=true; if(tm) clearTimeout(tm); a.onended=a.onerror=a.onloadedmetadata=null; if(audDone===fin) audDone=null; if(audRetime===retime) audRetime=null; resolve(); }
+      function bad(e){ if(done) return; done=true; if(tm) clearTimeout(tm); a.onended=a.onerror=a.onloadedmetadata=null; if(audDone===fin) audDone=null; if(audRetime===retime) audRetime=null; reject(e||new Error('không phát được')); }
+      /* đổi tốc độ giữa chừng (Voice.setRate): hạn chờ tính lại theo phần còn lại của bản ghi */
+      function retime(r){ if(done) return; var d=a.duration; if(d>0&&isFinite(d)){ if(tm) clearTimeout(tm); tm=setTimeout(fin,Math.max(0,d-(a.currentTime||0))/(r||1)*1000+4000); } }
+      audDone=fin; audRetime=retime;
       a.onended=fin; a.onerror=function(){ bad(new Error('tệp âm thanh hỏng')); };
       a.onloadedmetadata=function(){ if(tm) clearTimeout(tm); var d=a.duration; tm=setTimeout(fin,(d>0&&isFinite(d))?(d/(rate||1))*1000+4000:90000); };
       tm=setTimeout(fin,90000);
@@ -481,6 +483,10 @@ var Voice=(function(){
         var p=a.play(); if(p&&p.then) p.then(function(){ stats.played++; },function(e){ bad(e); }); else stats.played++;
       }catch(e){ bad(e); }
     });
+  }
+  function setRate(r){
+    r=parseFloat(r); if(!isFinite(r)||r<=0) return;
+    if(aud && audDone){ try{ aud.defaultPlaybackRate=r; aud.playbackRate=r; }catch(x){} if(audRetime) audRetime(r); }
   }
   function aiChoice(acc){ var c=getChoice(acc); return c===''||c==='ai'; }
   function aiOn(acc){ return aiHas(acc) && aiChoice(acc); }
@@ -779,7 +785,7 @@ var Voice=(function(){
   function robots(acc){ var want=ACC[acc]; return voices.filter(function(v){ return langOf(v)===want && isRobot(v); }).length; }
 
   return {
-    supported:supported||!!AI, LABEL:LABEL, NAME:NAME, ORDER:ORDER, speak:speak, whenReady:whenReady,
+    supported:supported||!!AI, LABEL:LABEL, NAME:NAME, ORDER:ORDER, speak:speak, setRate:setRate, whenReady:whenReady,
     available:available,
     isReady:function(){ return ready || !supported || !!AI; },
     onChange:function(f){ listeners.push(f); },
@@ -799,148 +805,29 @@ var Voice=(function(){
 })();
 
 
-/* ---------- thu giọng của người học (assets/js/rec.js, bản 5) ---------- */
-/* ---- rec.js ---- */
-/* rec.js — thu giọng người học để nghe lại ngay (app học tiếng Anh, bản 5, 28/11/2026, người dùng chốt).
-   Luật (người dùng chốt 28/11/2026):
-   - Cả trang chỉ giữ MỘT bản thu, gắn với câu/từ vừa thu (khoá = chữ của câu). Bắt đầu thu câu khác thì bản cũ bị xoá.
-   - Bản thu chỉ nằm trong bộ nhớ của trang đang mở: không lưu vào máy, không gửi đi đâu; tải lại trang là mất.
-   - Bấm "Dừng thu" thì tắt micro ngay (giải phóng micro để loa iPhone không bị nhỏ khi phát lại).
-   - Thu tối đa 60 giây mỗi lượt; trang bị ẩn (chuyển ứng dụng, khoá máy) thì tự dừng thu.
-   - Trình duyệt không thu được (không có MediaRecorder/getUserMedia, trang không an toàn) thì Rec.supported = false
-     và khung trang không vẽ nút thu; các phần khác dùng bình thường.
-   API: Rec.supported, Rec.start(owner) → Promise, Rec.stop() → Promise, Rec.cancel(), Rec.play() → Promise(true|false),
-        Rec.prime() (gọi ngay trong cú bấm trước khi phát trễ, cho iPhone), Rec.stopPlay(), Rec.state(),
-        Rec.onChange(fn) (fn trả false thì tự gỡ), Rec.micOn() → true khi micro còn mở, Rec.MAX_MS,
-        Rec.message(code) → câu báo lỗi tiếng Việt.
-   Không dùng localStorage/IndexedDB. Cú pháp chạy được trên iOS Safari 14. */
-var Rec=(function(){
-  var md=navigator.mediaDevices;
-  var supported=!!(md && typeof md.getUserMedia==='function' && typeof window.MediaRecorder==='function' && window.isSecureContext!==false);
-  var MAX_MS=60000;
-  var SILENT='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
-  var slot=null, cur=null, listeners=[], player=null, playDone=null, live=[], plays=0, playing=false;
-  var MSG={
-    denied:'Chưa được phép dùng micro. Hãy cho phép micro cho trang này (biểu tượng ổ khoá cạnh địa chỉ trang, hoặc Cài đặt của Safari trên iPhone) rồi bấm thu lại.',
-    nomic:'Không tìm thấy micro trên máy này.',
-    busy:'Micro đang bị ứng dụng khác dùng. Đóng ứng dụng đó rồi thử lại.',
-    unsupported:'Trình duyệt này không thu âm được.',
-    empty:'Không thu được tiếng. Thử thu lại.',
-    playfail:'Không phát được bản thu. Thử thu lại.',
-    error:'Không thu được. Thử lại.'
-  };
-  function err(code){ var e=new Error(MSG[code]||MSG.error); e.code=code; return e; }
-  function mapErr(e){
-    var n=(e&&e.name)||'';
-    if(n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError') return 'denied';
-    if(n==='NotFoundError'||n==='DevicesNotFoundError'||n==='OverconstrainedError') return 'nomic';
-    if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError') return 'busy';
-    return (e&&e.code&&MSG[e.code])? e.code : 'error';
-  }
-  function state(){ return {recording: cur?cur.owner:null, asking: !!(cur&&!cur.rec), owner: slot?slot.owner:null,
-    ms: slot?slot.ms:0, bytes: slot?slot.blob.size:0, mime: slot?slot.mime:'', playing: playing, plays: plays,
-    elapsed: (cur&&cur.t0)? (Date.now()-cur.t0) : 0}; }
-  function emit(){ var s=state(); listeners=listeners.filter(function(f){ try{ return f(s)!==false; }catch(x){ return true; } }); }
-  function pickMime(){
-    var c=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/aac','audio/ogg;codecs=opus'];
-    if(typeof MediaRecorder.isTypeSupported!=='function') return '';
-    for(var i=0;i<c.length;i++){ try{ if(MediaRecorder.isTypeSupported(c[i])) return c[i]; }catch(x){} }
-    return '';
-  }
-  function release(stream){
-    if(!stream) return;
-    try{ stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(x){} }); }catch(x){}
-    live=live.filter(function(s){ return s!==stream; });
-  }
-  function clearSlot(){ if(slot){ try{ URL.revokeObjectURL(slot.url); }catch(x){} slot=null; } }
-  function stopPlay(){
-    if(player){ try{ player.pause(); }catch(x){} }
-    if(playDone){ var f=playDone; playDone=null; f(false); }
-  }
-  function otherAudio(){ try{ if(typeof Voice!=='undefined' && Voice && Voice.stop) Voice.stop(); }catch(x){} }
-  function start(owner){
-    if(!supported) return Promise.reject(err('unsupported'));
-    if(cur) return Promise.reject(err('error'));
-    stopPlay(); otherAudio();
-    var me={owner:String(owner)}; cur=me; emit();
-    var p;
-    try{ p=md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }
-    catch(e){ cur=null; emit(); return Promise.reject(err(mapErr(e))); }
-    return p.then(function(stream){
-      live.push(stream);
-      if(cur!==me){ release(stream); throw err('error'); }
-      var mime=pickMime(), rec;
-      try{ rec= mime? new MediaRecorder(stream,{mimeType:mime}) : new MediaRecorder(stream); }
-      catch(e){ release(stream); cur=null; emit(); throw err('unsupported'); }
-      me.rec=rec; me.stream=stream; me.chunks=[];
-      rec.ondataavailable=function(ev){ if(ev.data && ev.data.size) me.chunks.push(ev.data); };
-      me.stopped=new Promise(function(res){ rec.onstop=function(){ res(); }; rec.onerror=function(){ res(); }; });
-      clearSlot();                       /* lượt mới bắt đầu: bản cũ bị xoá (luật người dùng chốt) */
-      try{ rec.start(); }catch(e){ release(stream); cur=null; emit(); throw err('error'); }
-      me.t0=Date.now();
-      me.timer=setTimeout(function(){ if(cur===me) stop(); }, MAX_MS);
-      me.tick=setInterval(function(){ if(cur===me) emit(); else clearInterval(me.tick); }, 500);
-      emit(); return true;
-    }, function(e){ if(cur===me){ cur=null; emit(); } throw err(mapErr(e)); });
-  }
-  function stop(){
-    var me=cur;
-    if(!me) return Promise.resolve(false);
-    if(!me.rec){ cur=null; emit(); return Promise.resolve(false); }   /* còn đang hỏi quyền micro: huỷ */
-    clearTimeout(me.timer); clearInterval(me.tick);
-    var ms=Date.now()-me.t0;
-    try{ if(me.rec.state!=='inactive') me.rec.stop(); }catch(x){ release(me.stream); }
-    var guard=new Promise(function(r){ setTimeout(r,3000); });
-    return Promise.race([me.stopped,guard]).then(function(){
-      release(me.stream);                /* tắt micro ngay khi bản thu đã xong */
-      if(cur===me) cur=null;
-      var type=(me.rec.mimeType)||(me.chunks[0]&&me.chunks[0].type)||'audio/webm';
-      var blob=new Blob(me.chunks,{type:type});
-      if(!blob.size){ emit(); throw err('empty'); }
-      clearSlot();
-      slot={owner:me.owner, blob:blob, url:URL.createObjectURL(blob), ms:ms, mime:type};
-      emit(); return true;
-    });
-  }
-  function cancel(){
-    var me=cur; if(!me) return;
-    cur=null; clearTimeout(me.timer); clearInterval(me.tick);
-    if(me.rec){ try{ me.rec.ondataavailable=null; if(me.rec.state!=='inactive') me.rec.stop(); }catch(x){} }
-    release(me.stream); emit();
-  }
-  function getPlayer(){ if(!player){ player=new Audio(); player.preload='auto'; } return player; }
-  function prime(){
-    /* iPhone chỉ cho một thẻ âm thanh phát khi lần đầu nó được bấm phát trong cú chạm: phát một đoạn im lặng ngay trong cú chạm */
-    var a=getPlayer(); if(playing) return;
-    try{ a.src=SILENT; var p=a.play(); if(p&&p.then) p.then(function(){ if(!playing){ try{ a.pause(); }catch(x){} } },function(){}); }catch(x){}
-  }
-  function play(){
-    if(!slot) return Promise.resolve(false);
-    stopPlay();
-    var a=getPlayer(), url=slot.url;
-    return new Promise(function(res){
-      var done=false;
-      function fin(ok){ if(done) return; done=true; a.onended=null; a.onerror=null; if(playDone===fin) playDone=null; playing=false; if(ok) plays++; emit(); res(ok); }
-      playDone=fin; playing=true;
-      a.onended=function(){ fin(true); }; a.onerror=function(){ fin(false); };
-      try{ a.src=url; a.currentTime=0; var p=a.play(); if(p&&p.catch) p.catch(function(){ fin(false); }); }
-      catch(x){ fin(false); }
-      emit();
-    });
-  }
-  document.addEventListener('visibilitychange',function(){ if(document.hidden && cur){ if(cur.rec) stop().catch(function(){}); else cancel(); } });
-  window.addEventListener('pagehide',function(){ cancel(); live.slice().forEach(release); });
-  return {
-    supported:supported, MAX_MS:MAX_MS,
-    start:start, stop:stop, cancel:cancel, play:play, prime:prime, stopPlay:stopPlay, state:state,
-    onChange:function(fn){ listeners.push(fn); },
-    micOn:function(){ return live.some(function(s){ try{ return s.getTracks().some(function(t){ return t.readyState==='live'; }); }catch(x){ return false; } }); },
-    message:function(code){ return MSG[code]||MSG.error; }
-  };
+/* tốc độ đọc (bản 5, người dùng chốt 26/11/2026): 0,50× đến 2,00×, mỗi nấc 0,05, mặc định 1,0×.
+   Chọn trong ô hoặc bấm − / +; lưu trên máy ở ecb:rate, dùng chung cho mọi app tiếng Anh; đổi lúc đang phát giọng AI thì áp ngay. */
+var RATE_MIN=0.5, RATE_MAX=2, RATE_STEP=0.05;
+var rateSel=document.getElementById('rate'), rateDown=document.getElementById('rate-down'), rateUp=document.getElementById('rate-up');
+function snapRate(r){ r=parseFloat(r); if(!isFinite(r)||r<=0) return 1; r=Math.round(r/RATE_STEP)*RATE_STEP; r=Math.min(RATE_MAX,Math.max(RATE_MIN,r)); return Math.round(r*100)/100; }
+function rate(){ return snapRate(rateSel.value); }
+function setRate(r, save){
+  r=snapRate(r); rateSel.value=String(r);
+  if(rateSel.value!==String(r)){ r=1; rateSel.value='1'; }      /* phòng khi ô chọn thiếu nấc này */
+  rateDown.disabled=(r<=RATE_MIN); rateUp.disabled=(r>=RATE_MAX);
+  if(save){ try{ window.localStorage.setItem('ecb:rate',String(r)); }catch(e){} }
+  if(typeof Voice.setRate==='function') Voice.setRate(r);
+}
+(function(){ var s=null; try{ s=window.localStorage.getItem('ecb:rate'); }catch(e){} setRate(s===null?1:s,false); })();
+rateSel.addEventListener('change',function(){ setRate(rateSel.value,true); });
+rateDown.addEventListener('click',function(){ setRate(rate()-RATE_STEP,true); });
+rateUp.addEventListener('click',function(){ setRate(rate()+RATE_STEP,true); });
+/* nút về trang tổng (bản 5.1, người dùng chốt 26/11/2026): app đăng trên Góc tự học (GitHub Pages) nằm cùng thư mục với index.html,
+   nên chỉ hiện khi trang mở qua web (http/https); mở file trên máy (file gửi qua chat) thì ẩn vì không có trang tổng bên cạnh */
+(function(){
+  var b=document.getElementById('hub-btn'), p=String((window.location&&window.location.protocol)||'');
+  if(b && (p==='http:'||p==='https:')) b.classList.remove('hide');
 })();
-
-
-function rate(){ var r=parseFloat(document.getElementById('rate').value); return isFinite(r)?r:1; }
 
 var audioBtns=[];
 function speakBtn(acc, kind, text, cls){
@@ -966,57 +853,6 @@ function shadowBtn(text, accFn){
       .then(function(){ lbl.textContent='Nhại câu'; b.disabled=false; bar.classList.add('hide'); fill.style.width='0'; });
     }},[ icon('mic',16), lbl ]);
   audioBtns.push(b); wrap.appendChild(b); wrap.appendChild(bar); return wrap;
-}
-/* thu giọng của người học (bản 5, người dùng chốt 28/11/2026): bấm thu → đọc → dừng → nghe lại / so sánh với giọng mẫu.
-   Cả trang chỉ giữ một bản thu (khoá = chữ của câu); thu câu khác thì bản cũ bị xoá; tải lại trang thì mất. */
-function fmtSec(ms){ var s=Math.max(0,Math.round(ms/1000)); return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60); }
-function recBox(text, accFn){
-  if(!Rec.supported) return null;
-  var key=String(text), note='';
-  var wrap=h('div',{class:'rec-wrap','data-rec':'1'});
-  var lbl=h('span',{text:'Thu giọng tôi'});
-  var bRec=h('button',{type:'button',class:'btn rec','data-testid':'rec-start','aria-pressed':'false','aria-label':'Thu giọng tôi: '+text},[ icon('mic',16), lbl ]);
-  var bPlay=h('button',{type:'button',class:'btn rec-play hide','data-testid':'rec-play','aria-label':'Nghe lại giọng tôi: '+text},[ icon('headphones',16), 'Nghe lại' ]);
-  var bCmp=h('button',{type:'button',class:'btn rec-cmp hide','data-testid':'rec-cmp','aria-label':'So sánh giọng mẫu với giọng tôi: '+text},[ icon('speaker',16), 'So sánh' ]);
-  var msg=h('p',{class:'rec-msg small hide',role:'status'});
-  function say(t,bad){ msg.textContent=t||''; msg.classList.toggle('hide',!t); msg.classList.toggle('bad',!!bad); }
-  function fail(e){ note=(e&&e.message)||Rec.message('error'); say(note,true); paint(Rec.state()); }
-  function paint(s){
-    if(wrap._on && !wrap.isConnected) return false;          /* khung đã vẽ lại: tự gỡ */
-    if(wrap.isConnected) wrap._on=true;
-    var mine=s.recording===key, has=s.owner===key, busy=!!s.recording && !mine;
-    bRec.classList.toggle('recing',mine);
-    bRec.setAttribute('aria-pressed',mine?'true':'false');
-    lbl.textContent= mine ? (s.asking?'Đang mở micro…':'Dừng thu '+fmtSec(s.elapsed)) : (has?'Thu lại':'Thu giọng tôi');
-    bRec.disabled=busy;
-    bPlay.classList.toggle('hide',!has); bCmp.classList.toggle('hide',!has);
-    bPlay.disabled=!!s.recording; bCmp.disabled=!!s.recording;
-    wrap.classList.toggle('has',has||mine);
-    if(mine){ note=''; say(s.asking?'Đang mở micro…':'Đang thu… đọc xong thì bấm "Dừng thu" (tối đa '+Math.round(Rec.MAX_MS/1000)+' giây).'); }
-    else if(note){ say(note,true); }
-    else if(has){ say('Đã thu '+fmtSec(s.ms)+'. Thu câu khác sẽ thay bản này; tải lại trang thì bản thu mất.'); }
-    else say('');
-    return true;
-  }
-  bRec.addEventListener('click',function(){
-    note='';
-    if(Rec.state().recording===key){ Rec.stop().catch(fail); return; }
-    stopPlay();
-    Rec.start(key).catch(fail);
-  });
-  bPlay.addEventListener('click',function(){ note=''; stopPlay(); Rec.play().then(function(ok){ if(!ok) fail({message:Rec.message('playfail')}); }); });
-  bCmp.addEventListener('click',function(){
-    note=''; stopPlay(); Rec.stopPlay(); Rec.prime();
-    var tok=play.tok, acc=(accFn&&accFn())||Voice.lastAcc();
-    say(acc?('Giọng mẫu '+acc+' trước, rồi đến giọng của bạn…'):'Phát giọng của bạn…');
-    (acc? Promise.race([Voice.speak(text,acc,rate()), wait(30000)]) : Promise.resolve())
-      .then(function(){ return tok===play.tok ? wait(300) : null; })
-      .then(function(){ return tok===play.tok ? Rec.play() : null; })
-      .then(function(ok){ if(ok===false) fail({message:Rec.message('playfail')}); else paint(Rec.state()); });
-  });
-  wrap.appendChild(bRec); wrap.appendChild(bPlay); wrap.appendChild(bCmp); wrap.appendChild(msg);
-  Rec.onChange(paint); paint(Rec.state());
-  return wrap;
 }
 var voiceNotice=h('div',{class:'notice hide',role:'status'});
 function refreshAudio(){
@@ -1141,7 +977,6 @@ function renderSubNav(u){
 }
 function render(){
   stopPlay();   /* đổi trang: dừng câu chuyện đang đọc */
-  try{ if(Rec.state().recording) Rec.stop().catch(function(){}); Rec.stopPlay(); }catch(e){}   /* đổi trang: dừng thu, giữ bản đã thu */
   audioBtns=[]; storyAccBtns=[];
   var u=null;
   if(state.unit!=='overview' && state.unit!=='review'){ u=unitById(state.unit); if(!u) state.unit='overview'; }
@@ -1286,7 +1121,6 @@ function vocabCard(v,u,i){
     h('div',{},[ v.pos?h('div',{class:'eyebrow',text:v.pos}):null, h('h3',{class:'word',text:v.word}), v.ipa?h('div',{class:'ipa',text:v.ipa}):null ]),
     knownToggle(u,i,v.word) ]));
   c.appendChild(h('div',{class:'say',role:'group','aria-label':'Nghe từ '+v.word},[ speakBtn('UK','Từ',v.word,'tint'), speakBtn('US','Từ',v.word,'tint'), speakBtn('IN','Từ',v.word,'tint') ]));
-  var rbw=recBox(v.word); if(rbw) c.appendChild(h('div',{class:'rec-row'},rbw));
   c.appendChild(h('p',{class:'meaning'},[ h('strong',{text:v.meaning_vi||''}), v.meaning_en? h('span',{class:'muted',text:' — '+v.meaning_en}):null ]));
   if(v.native_logic) c.appendChild(h('p',{class:'small'},[ h('strong',{text:'Tư duy bản xứ: '}), v.native_logic ]));
   if(v.collocations&&v.collocations.length){ var cc=h('div',{class:'chips'}); v.collocations.forEach(function(x){ cc.appendChild(h('span',{class:'chip',text:x})); }); c.appendChild(cc); }
@@ -1297,7 +1131,7 @@ function vocabCard(v,u,i){
     if(e.context) d.appendChild(h('span',{class:'ctx '+e.context,text:CTX[e.context]||e.context}));
     d.appendChild(h('p',{class:'en',text:e.text}));
     if(e.vi) d.appendChild(h('p',{class:'vi',text:e.vi}));
-    d.appendChild(h('div',{class:'ex-btns'},[ speakBtn('UK','Câu',e.text), speakBtn('US','Câu',e.text), speakBtn('IN','Câu',e.text), shadowBtn(e.text), recBox(e.text) ]));
+    d.appendChild(h('div',{class:'ex-btns'},[ speakBtn('UK','Câu',e.text), speakBtn('US','Câu',e.text), speakBtn('IN','Câu',e.text), shadowBtn(e.text) ]));
     c.appendChild(d);
   });
   if(v.vietlish) c.appendChild(h('div',{class:'fb bad small trapnote'},[ h('strong',{text:'Bẫy Vietlish: '}), v.vietlish ]));
@@ -1380,7 +1214,7 @@ function sentenceList(sentences){
     var txt=h('div',{style:'min-width:0'},[
       hide? h('p',{class:'en hid',text:'Câu '+(k+1)+' · đang ẩn chữ, bấm số để nghe'}) : h('p',{class:'en',text:s.text}),
       (!hide && !novi && s.vi)? h('p',{class:'vi',text:s.vi}) : null,
-      h('div',{class:'ex-btns'},[ shadowBtn(s.text, storyAcc), recBox(s.text, storyAcc) ]) ]);
+      h('div',{class:'ex-btns'},[ shadowBtn(s.text, storyAcc) ]) ]);
     var row=h('div',{class:'st-line'},[ no, txt ]); rows.push(row); list.appendChild(row);
   });
   return {el:list, mark:mark, unmark:unmark, texts:sentences.map(function(s){ return s.text; })};
@@ -1661,8 +1495,11 @@ function renderDrills(box,u){
 document.getElementById('app-title').textContent=META.title||'Học tiếng Anh';
 document.title=META.title||document.title;
 if(META.demo===true) document.getElementById('demo').classList.remove('hide');
-var theme=store.get('theme',null);
-if(!theme){ try{ theme=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ theme='light'; } }
+/* giao diện (bản 5.1): lựa chọn chung ecb:theme, trang tổng Góc tự học và mọi app cùng dùng; chưa có thì lựa chọn cũ của app, rồi theo máy */
+var theme=null;
+try{ var gTheme=window.localStorage.getItem('ecb:theme'); if(gTheme==='dark'||gTheme==='light') theme=gTheme; }catch(e){}
+if(!theme) theme=store.get('theme',null);
+if(theme!=='dark'&&theme!=='light'){ try{ theme=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ theme='light'; } }
 var themeBtn=document.getElementById('theme');
 function paintTheme(){
   document.documentElement.setAttribute('data-theme',theme); clear(themeBtn);
@@ -1670,14 +1507,12 @@ function paintTheme(){
   themeBtn.appendChild(h('span',{class:'t-lbl',text:theme==='dark'?'Chế độ sáng':'Chế độ tối'}));
 }
 paintTheme();
-themeBtn.addEventListener('click',function(){ theme=theme==='dark'?'light':'dark'; paintTheme(); store.set('theme',theme); });
+themeBtn.addEventListener('click',function(){ theme=theme==='dark'?'light':'dark'; paintTheme(); store.set('theme',theme); try{ window.localStorage.setItem('ecb:theme',theme); }catch(e){} });
 var pos=store.get('pos',null);
 if(pos && typeof pos.unit==='string'){ state.unit=pos.unit; state.sub=({story:1,vocab:1,flash:1,forks:1,vietlish:1,exercises:1,drills:1})[pos.sub]?pos.sub:firstSub(unitById(pos.unit)); }
 Voice.whenReady().then(refreshAudio);
 render();
 hubWrite();
-/* móc kiểm thử của phần thu giọng (chỉ đọc trạng thái, bản 5) */
-window.__ECB_REC__={state:function(){ return Rec.state(); }, micOn:function(){ return Rec.micOn(); }, supported:Rec.supported};
 window.__ECB_READY__=true;
 })();
 </script>
