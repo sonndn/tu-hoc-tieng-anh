@@ -285,6 +285,7 @@ th{background:var(--soft);color:var(--ink2);font-size:13px;font-weight:700}
 .st-line:first-child{border-top:0}
 .st-line.on{background:var(--tint);box-shadow:inset 4px 0 0 var(--accent)}
 .st-line .no{padding:0;font-weight:700;align-self:start}
+.st-line>.no{grid-column:1}.st-line>:not(.no){grid-column:2;min-width:0}  /* bản 7: khi thu giọng nút số câu bị ẩn, phần chữ không được dồn sang cột 44 px */
 .st-line .en{font-size:17px;font-weight:600;line-height:1.5;margin:0}
 .st-line .en.hid{font-weight:400;font-style:italic;color:var(--muted)}
 .st-line .vi{color:var(--muted);font-size:15px;margin:2px 0 0}
