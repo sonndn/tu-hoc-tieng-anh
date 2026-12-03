@@ -42,7 +42,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[t
 header.top{order:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px max(12px,calc((100% - 1100px)/2)) 10px}
 .h-grid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"mark title title" "bar bar tools";gap:8px 12px;align-items:center}
 .mark{grid-area:mark}.h-title{grid-area:title}.h-tools{grid-area:tools}.h-bar{grid-area:bar}
-@media(min-width:600px){.h-grid{grid-template-areas:"mark title tools" "bar bar bar";gap:10px 16px}}
+@media(min-width:600px){.h-grid{grid-template-areas:"mark title title" "tools tools tools" "bar bar bar";gap:10px 16px}.h-tools{justify-self:stretch;justify-content:flex-start}}
+/* bản 8.1 (03/12/2026): iPad dọc 744 px bị ép tên bài thành cột chữ hẹp vì hàng nút đầu trang đứng cùng hàng; chỉ đặt nút cạnh tên bài khi đủ rộng */
+@media(min-width:1180px){.h-grid{grid-template-areas:"mark title tools" "bar bar bar"}.h-tools{justify-self:end;justify-content:flex-end}}
 .mark{width:40px;height:40px;border-radius:4px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none;letter-spacing:-.02em}
 .h-title{min-width:0}
 .h-title h1{font-size:16px;line-height:1.3;margin:0;font-weight:700}
