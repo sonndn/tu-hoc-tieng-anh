@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <!-- Hàng rào của trình duyệt: trang chỉ được gọi tới nơi ghi điểm (Google Apps Script) và chính thư mục của nó; không tải mã, ảnh, phông chữ từ nơi khác. Địa chỉ 127.0.0.1/localhost chỉ dùng khi chạy bài kiểm tra. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com http://127.0.0.1:* http://localhost:*; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com http://127.0.0.1:* http://localhost:*; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Góc tự học tiếng Anh</title>
-<link rel="icon" href="data:,">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#F4F6FA;--card:#FFFFFF;--line:#E5E7EB;--line2:#D1D5DB;--ink:#111827;--ink2:#374151;--muted:#4B5563;--accent:#1D4ED8;--tint:#E3EAFB;--ok:#15803D;--okbg:#DCFCE7;--okink:#14532D;--bad:#B91C1C;--badbg:#FEF2F2;--shadowink:#9A3412;--shadowbg:#FFF7ED;--soft:#F9FAFB;
   --accent-text:#1D4ED8;--chip:#F3F4F6;--lib:#FCFCFD;--doing:#1E40AF;color-scheme:light}
