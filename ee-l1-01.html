@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- Hàng rào của trình duyệt: trang chỉ được gọi tới nơi ghi điểm (Google Apps Script) và chính thư mục của nó; không tải mã, ảnh, phông chữ từ nơi khác. Địa chỉ 127.0.0.1/localhost chỉ dùng khi chạy bài kiểm tra. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com http://127.0.0.1:* http://localhost:*; form-action 'none'; base-uri 'none'; object-src 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Effortless English · Level 1 · Bài 1: Day of the Dead</title>
 <link rel="icon" href="data:,">
 <style>
@@ -24,8 +24,8 @@
 --ac-bg:#1E2F57;--ac:#C7D7FF;--rd-bg:#123B38;--rd:#99F6E4;--pr-bg:#3D2614;--pr:#FDBA74;
 --focus:#93B6FF;color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;height:100%;scroll-padding-bottom:76px}
-body{margin:0;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+html{-webkit-text-size-adjust:100%;height:100%;scroll-padding-bottom:96px}
+body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
   font:16px/1.55 Arimo,Arial,"Helvetica Neue",sans-serif;overflow-wrap:break-word}
 p,h1,h2,h3,h4,li,.en,.vi,.opt,.tile,.seg,.fb,.wrong,.right{overflow-wrap:anywhere}
 td,th{overflow-wrap:break-word}
@@ -74,25 +74,39 @@ nav.units button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(-
 nav.units button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 
 /* ---------- mục trong Unit: thanh dưới (điện thoại), dải trên (máy tính) ---------- */
-nav.sub{order:10;position:-webkit-sticky;position:sticky;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:4px 6px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
-nav.sub button{min-height:52px;min-width:44px;border:0;border-radius:4px;background:transparent;color:var(--muted);font-size:12px;line-height:1.15;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0;text-align:center}
+/* bản 9.1 (05/12/2026): trên iPhone/iPad thanh nút dưới là viên nổi bo tròn kiểu Liquid Glass, cách hai bên 14 px, các nút cách nhau 8 px (rộng tối đa 560 px, canh giữa), cách đáy 16 điểm (tối thiểu 14 px khi máy không báo khoảng an toàn) trên iPhone có vạch Home (khoảng an toàn 34 trừ 18) – như thanh tab của TickTick; không cộng nguyên khoảng an toàn để thanh khỏi bị đôn cao
+   (viewport-fit=cover để iPhone báo đúng khoảng an toàn ở đáy; trước đây thanh dán sát mép, bị góc bo của máy cắt và vạch Home đè chữ) */
+nav.sub{order:10;position:-webkit-sticky;position:sticky;bottom:14px;align-self:center;width:calc(100% - 28px);max-width:560px;box-sizing:border-box;bottom:max(14px, calc(env(safe-area-inset-bottom) - 18px));z-index:20;
+  margin:8px 0 14px;margin-bottom:max(14px, calc(env(safe-area-inset-bottom) - 18px));background:var(--card);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 8px 28px rgba(15,23,42,.16),0 1px 3px rgba(15,23,42,.08);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:4px}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  nav.sub{background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+  [data-theme=dark] nav.sub{background:rgba(23,29,38,.82);border-color:rgba(255,255,255,.10)}}
+nav.sub button{min-height:52px;min-width:44px;border:0;border-radius:26px;background:transparent;color:var(--muted);font-size:11px;line-height:1.15;letter-spacing:-.01em;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0;text-align:center;transition:background .2s}
 nav.sub button[aria-current=true]{color:var(--accent-text);background:var(--tint);font-weight:700}
-nav.sub .s-long{display:none}
-@media(max-width:300px){nav.sub button{font-size:11px}}
+/* bản 9.1: người dùng chọn chỉ giữ biểu tượng như TickTick (05/12/2026); tên nút nằm ở aria-label và title */
+nav.sub .s-long,nav.sub .s-short{display:none}
+nav.sub button svg{width:26px;height:26px}
+@media(max-width:380px){nav.sub button{letter-spacing:-.03em}}
+@media(max-width:300px){nav.sub{width:calc(100% - 16px)}}
+@media(min-width:430px){nav.sub button{font-size:12px}}
 @media(min-width:900px){
   html{scroll-padding-bottom:0;scroll-padding-top:76px}
-  nav.sub{order:2;top:0;bottom:auto;display:flex;flex-wrap:wrap;border-top:0;border-bottom:1px solid var(--line);padding:8px max(12px,calc((100% - 1100px)/2))}
-  nav.sub button{flex-direction:row;gap:8px;min-height:44px;padding:0 16px;font-size:14px;color:var(--ink2);border:1px solid var(--line);background:var(--card)}
+  nav.sub{order:2;top:0;bottom:auto;align-self:stretch;width:auto;max-width:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px max(12px,calc((100% - 1100px)/2))}
+  nav.sub button{flex-direction:row;gap:8px;min-height:44px;padding:0 16px;border-radius:4px;font-size:14px;color:var(--ink2);border:1px solid var(--line);background:var(--card)}
   nav.sub button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
   nav.sub .s-long{display:inline}nav.sub .s-short{display:none}
+  nav.sub button svg{width:20px;height:20px}
 }
 @media(max-height:500px){
-  nav.sub{position:static;order:2;display:flex;flex-wrap:wrap;border-top:0;border-bottom:1px solid var(--line);padding:8px max(12px,calc((100% - 1100px)/2))}
-  nav.sub button{flex-direction:row;gap:6px;min-height:44px;padding:0 12px;font-size:14px;border:1px solid var(--line);background:var(--card)}
+  nav.sub{position:static;order:2;align-self:stretch;width:auto;max-width:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px max(12px,calc((100% - 1100px)/2))}
+  nav.sub button{flex-direction:row;gap:6px;min-height:44px;padding:0 12px;border-radius:4px;font-size:14px;border:1px solid var(--line);background:var(--card)}
   nav.sub button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  html{scroll-padding-top:0;scroll-padding-bottom:0}}
+  html{scroll-padding-top:0;scroll-padding-bottom:0}
+  nav.sub button svg{width:20px;height:20px}}
+@media(max-height:500px) and (max-width:899px){nav.sub .s-short{display:inline}}
 
 .demo{order:3;background:var(--shbg);color:var(--sh);border-bottom:1px solid var(--shline);font-size:13px;font-weight:700;letter-spacing:.04em;
   padding:6px max(12px,calc((100% - 1100px)/2))}
@@ -1175,7 +1189,7 @@ function renderSubNav(u){
   var merged=hasStory(u);
   subsOf(u).forEach(function(s){
     var on = s[0]==='practice' ? (state.sub==='exercises'||state.sub==='drills') : (merged && s[0]==='forks' ? (state.sub==='forks'||state.sub==='vietlish') : state.sub===s[0]);
-    nav.appendChild(h('button',{type:'button','data-sub':s[0],'aria-current':on?'true':'false','aria-label':s[2],
+    nav.appendChild(h('button',{type:'button','data-sub':s[0],'aria-current':on?'true':'false','aria-label':s[2],title:s[2],
       onclick:function(){ state.sub = s[0]==='practice' ? (state.sub==='drills'?'drills':'exercises') : s[0]; render(); window.scrollTo(0,0); }},
       [ icon(s[3],20), h('span',{class:'s-short',text:s[1]}), h('span',{class:'s-long',text:s[2]}) ]));
   });
