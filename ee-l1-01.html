@@ -1408,6 +1408,29 @@ function storySettings(){
   paintStoryAcc();
   return c;
 }
+/* bản 9 (05/12/2026, người dùng chốt): khi "Nghe cả bài", màn hình tự cuộn theo câu đang đọc (máy tính, iPad, iPhone);
+   đọc xong câu cuối thì cuộn về câu đầu. Người học tự cuộn (chuột, cảm ứng, phím) thì tạm ngừng theo trong 4 giây. */
+var follow={until:0, n:0};
+(function(){
+  function hold(){ follow.until=Date.now()+4000; }
+  window.addEventListener('wheel',hold,{passive:true});
+  window.addEventListener('touchmove',hold,{passive:true});
+  window.addEventListener('keydown',function(e){ if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) hold(); });
+})();
+function reduceMotion(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function followRow(el, force){
+  if(!el || !el.isConnected) return false;
+  if(!force && Date.now()<follow.until) return false;
+  var vh=window.innerHeight||document.documentElement.clientHeight||0;
+  var nav=document.querySelector('nav.sub'), nb=0;
+  if(nav){ var nr=nav.getBoundingClientRect(); if(nr.top<vh && nr.bottom>=vh-1) nb=nr.height; }   /* thanh mục dính ở đáy (điện thoại, iPad) */
+  var room=Math.max(120,vh-nb), r=el.getBoundingClientRect();
+  if(!force && r.top>=room*0.12 && r.bottom<=room*0.78) return false;   /* câu đang nằm trong vùng giữa: không cuộn */
+  var y=Math.max(0,(window.pageYOffset||document.documentElement.scrollTop||0)+r.top-Math.round(room*0.25));
+  try{ window.scrollTo({top:y,behavior:reduceMotion()?'auto':'smooth'}); }catch(e){ window.scrollTo(0,y); }
+  follow.n++;
+  return true;
+}
 /* danh sách câu: bấm số để nghe một câu, mỗi câu có nút Nhại câu */
 function sentenceList(sentences){
   var hide=storyHide(), novi=storyNoVi(), list=h('div',{class:'st-list'}), rows=[];
@@ -1424,7 +1447,7 @@ function sentenceList(sentences){
       h('div',{class:'ex-btns'},[ shadowBtn(s.text, storyAcc), recBox(s.text, storyAcc) ]) ]);
     var row=h('div',{class:'st-line'},[ no, txt ]); rows.push(row); list.appendChild(row);
   });
-  return {el:list, mark:mark, unmark:unmark, texts:sentences.map(function(s){ return s.text; })};
+  return {el:list, mark:mark, unmark:unmark, row:function(k){ return rows[k]; }, texts:sentences.map(function(s){ return s.text; })};
 }
 /* nghe cả bài: đọc lần lượt từng câu, tô câu đang đọc */
 function playerCard(title, intro, sentences, testid){
@@ -1437,8 +1460,8 @@ function playerCard(title, intro, sentences, testid){
     var a=storyAcc(); if(!a) return; stopPlay(); var my=play.tok, i=0; bp.disabled=true;
     (function next(){
       if(my!==play.tok){ L.unmark(); bp.disabled=false; return; }
-      if(i>=L.texts.length){ L.unmark(); bp.disabled=false; status.textContent='Đã nghe hết '+L.texts.length+' câu. Nghe lại nhiều lần, đến khi hiểu ngay không cần dịch.'; return; }
-      var k=i++; L.mark(k); status.textContent='Đang đọc câu '+(k+1)+'/'+L.texts.length+' (giọng '+a+')';
+      if(i>=L.texts.length){ L.unmark(); bp.disabled=false; status.textContent='Đã nghe hết '+L.texts.length+' câu. Nghe lại nhiều lần, đến khi hiểu ngay không cần dịch.'; followRow(L.row(0),true); return; }
+      var k=i++; L.mark(k); followRow(L.row(k)); status.textContent='Đang đọc câu '+(k+1)+'/'+L.texts.length+' (giọng '+a+')';
       Voice.speak(L.texts[k],a,rate()).then(function(){ return wait(400); }).then(next);
     })(); }},[ icon('speaker',18), 'Nghe cả bài' ]);
   var bs=h('button',{type:'button',class:'btn','data-acc':'ANY','data-testid':'play-stop',onclick:function(){ stopPlay(); status.textContent='Đã dừng.'; }},'Dừng');
@@ -1722,6 +1745,7 @@ render();
 hubWrite();
 /* móc kiểm thử của phần thu giọng (chỉ đọc trạng thái, bản 6) */
 window.__ECB_REC__={state:function(){ return Rec.state(); }, micOn:function(){ return Rec.micOn(); }, supported:Rec.supported};
+window.__ECB_FOLLOW__=function(){ return follow.n; };
 window.__ECB_READY__=true;
 })();
 </script>
